@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#10151e"><title>Games | MCDP</title><link rel="stylesheet" href="style.css"><script src="script.js" defer></script></head>
+<body>
+<header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">⚓</span><span><strong>MARYNA COAZT</strong><small>DEVELOPMENT PROJECT</small></span></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a class="active" href="games.html">Games</a><a href="discord.html">Discord</a><a href="github.html">GitHub</a></nav></header>
+<main>
+<section class="page-hero"><div class="page-hero-inner reveal"><span class="eyebrow">MCDP / INTERACTIVE</span><h1>Games <span>& recreation.</span></h1><p>A small collection of browser games. Choose a game and enjoy a quick challenge.</p></div></section>
+<section class="section games-layout">
+  <div class="game-panel reveal"><div class="game-heading"><div><span class="role-label">GAME 01</span><h2>XO / Tic-Tac-Toe</h2><p>Get three marks in a row to win.</p></div><span class="game-symbol">× ○</span></div>
+    <div class="xo-status" id="xo-status" aria-live="polite">Player X's turn</div><div class="xo-board" id="xo-board" aria-label="Tic Tac Toe board">
+      <button class="xo-cell" data-cell="0" aria-label="Cell 1"></button><button class="xo-cell" data-cell="1" aria-label="Cell 2"></button><button class="xo-cell" data-cell="2" aria-label="Cell 3"></button><button class="xo-cell" data-cell="3" aria-label="Cell 4"></button><button class="xo-cell" data-cell="4" aria-label="Cell 5"></button><button class="xo-cell" data-cell="5" aria-label="Cell 6"></button><button class="xo-cell" data-cell="6" aria-label="Cell 7"></button><button class="xo-cell" data-cell="7" aria-label="Cell 8"></button><button class="xo-cell" data-cell="8" aria-label="Cell 9"></button>
+    </div><button class="button button-primary" id="xo-reset">Restart game</button>
+  </div>
+  <div class="game-panel reveal"><div class="game-heading"><div><span class="role-label">GAME 02</span><h2>Snake</h2><p>Collect the gold dots. Avoid walls and yourself.</p></div><span class="game-symbol">▦</span></div>
+    <div class="snake-meta"><span>Score <strong id="snake-score">0</strong></span><span id="snake-status">Press Start to play</span></div><canvas id="snake-canvas" width="320" height="320" aria-label="Snake game board"></canvas>
+    <div class="snake-controls"><button class="button button-primary" id="snake-start">Start / Restart</button><div class="dpad"><button data-dir="up" aria-label="Up">↑</button><button data-dir="left" aria-label="Left">←</button><button data-dir="down" aria-label="Down">↓</button><button data-dir="right" aria-label="Right">→</button></div></div>
+    <p class="game-help">Use the arrow keys on a keyboard or the direction buttons on mobile.</p>
+  </div>
+</section>
+</main><footer class="site-footer"><a class="footer-brand" href="index.html">⚓ MARYNA COAZT DEVELOPMENT PROJECT</a><span>© <span data-year></span> Maryna Coazt Development Project.</span></footer>
+</body></html>

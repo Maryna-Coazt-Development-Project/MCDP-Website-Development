@@ -1,41 +1,147 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Maryna Coazt Development Project — an independent development organization.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Maryna Coazt Development Project — a digital and Discord community project focused on entertainment, professionalism and moderation.">
 <title>Maryna Coazt Development Project</title>
-<link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+<style>
+/* Home Page 2.0 styles are intentionally scoped to this page only. */
+.home-page .hero-content{max-width:760px}
+.home-page .hero-welcome{display:block;color:var(--muted);font-size:clamp(13px,1.5vw,17px);font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin-bottom:13px}
+.home-page .hero h1{line-height:1.04;margin:0 0 13px}
+.home-page .hero h1 .main-title{display:block;font-size:clamp(48px,7vw,82px);letter-spacing:-.055em}
+.home-page .hero h1 .project-title{display:block;font-size:clamp(15px,2vw,21px);letter-spacing:.12em;text-transform:uppercase;margin-top:15px}
+.home-page .hero-content>p{max-width:610px}
+.home-page .hero-emblem img{width:clamp(100px,15vw,180px);height:auto;object-fit:contain;filter:drop-shadow(0 0 28px rgba(213,181,107,.24))}
+.home-page .hero-actions{flex-wrap:wrap}
+.home-page .governance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.home-page .governance-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:23px;min-width:0}
+.home-page .governance-card h3{font:700 16px 'Manrope',sans-serif;color:var(--gold-light);margin:0 0 10px}
+.home-page .governance-card p{color:var(--muted);font-size:13px;line-height:1.8;margin:0}
+.home-page .member{padding:22px}
+.home-page .member img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:13px}
+.home-page .member-badges{display:flex;flex-wrap:wrap;gap:6px;margin:13px 0 8px}
+.home-page .member-badge{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:30px;padding:5px 9px;font-size:9px;line-height:1.2;font-weight:800;letter-spacing:.08em;color:var(--gold-light);background:rgba(213,181,107,.07)}
+.home-page .member-badge.council{color:var(--cyan);border-color:rgba(85,214,208,.35);background:rgba(85,214,208,.08)}
+.home-page .member h3{margin:7px 0 3px}
+.home-page .member p{margin:0;color:var(--muted)}
+.home-page .history-list{position:relative;display:grid;gap:15px;margin-top:28px}
+.home-page .history-item{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:21px 23px 21px 28px}
+.home-page .history-item:before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:4px;background:linear-gradient(var(--gold),var(--cyan))}
+.home-page .history-item .history-stage{display:block;color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;margin-bottom:7px}
+.home-page .history-item h3{margin:0 0 7px;font:700 17px 'Manrope',sans-serif}
+.home-page .history-item p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+.home-page .history-item strong,.home-page .governance-card strong{color:var(--gold-light)}
+.home-page .contact-links a{display:flex;align-items:center;gap:10px;text-decoration:none}
+.home-page .contact-links img{width:25px;height:25px;object-fit:contain}
+.home-page .contact-links a span{color:var(--gold-light)}
+@media(max-width:700px){.home-page .governance-grid{grid-template-columns:1fr}.home-page .hero-emblem{margin-top:26px}.home-page .member{padding:17px}}
+</style>
 </head>
-<body>
+<body class="home-page">
 <header class="site-header">
-<a class="brand" href="index.html"><span class="brand-mark">⚓</span><span><strong>MARYNA COAZT</strong><small>DEVELOPMENT PROJECT</small></span></a>
-<button class="menu-toggle" aria-label="Toggle menu">☰</button>
+<a class="brand" href="index.html"><span class="brand-mark"><img src="assets/mcdp.webp" alt="MCDP logo" style="width:34px;height:34px;object-fit:contain;vertical-align:middle"></span><span><strong>MARYNA COAZT</strong><small>DEVELOPMENT PROJECT</small></span></a>
+<button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
 <nav class="main-nav">
 <a href="index.html" data-i18n="home">Home</a><a href="games.html" data-i18n="games">Games</a><a href="discord.html" data-i18n="discord">Discord</a><a href="github.html" data-i18n="development">Development</a><a href="settings.html" data-i18n="settings">Settings</a>
-</nav></header>
+</nav>
+</header>
 <main>
-<section class="hero"><div class="hero-content"><span class="eyebrow" data-i18n="org">INDEPENDENT DEVELOPMENT ORGANIZATION</span>
-<h1>Maryna Coazt<br><span>Development Project</span></h1>
-<p data-i18n="heroCopy">A place where ideas take shape through community, creativity and development.</p>
-<div class="hero-actions"><a class="button button-primary" href="github.html" data-i18n="explore">Explore Development ↗</a><a class="button button-quiet" href="https://discord.gg/a9TedASTFz" target="_blank" rel="noopener" data-i18n="visitDiscord">Visit Our Discord</a></div></div>
-<div class="hero-emblem"><div>⚓</div><small>EST. MCDP</small></div>
-<div class="hero-bottom"><span data-i18n="motto">BUILDING IDEAS. DEVELOPING POSSIBILITIES.</span><span data-i18n="scroll">SCROLL TO EXPLORE ↓</span></div></section>
-<section class="section"><div class="section-heading"><span class="eyebrow">01 / <span data-i18n="introduction">INTRODUCTION</span></span><h2 data-i18n="built">Built around <span>development.</span></h2></div>
-<div class="intro-grid"><p class="lead" data-i18n="introText">Maryna Coazt Development Project (MCDP) is an independent development organization focused on creating digital experiences, useful platforms and community-driven projects.</p><p class="muted" data-i18n="introNote">Our work is organised into dedicated development divisions, each focused on a different area of creation.</p></div></section>
-<section class="section"><div class="section-heading"><span class="eyebrow">02 / <span data-i18n="organization">ORGANIZATION</span></span><h2 data-i18n="leadership">Leadership <span>& direction.</span></h2></div>
-<div class="member-grid">
-<article class="member"><img src="assets/profiles/alti.webp" alt="Alti"><span class="role-label">FOUNDER · MCWD</span><h3>Alti</h3><p>1ts_alticraft</p></article>
-<article class="member"><img src="assets/profiles/unbreakilo.webp" alt="Unbreakilo"><span class="role-label">OWNER · MCBD</span><h3>Unbreakilo</h3><p>unbreakilo</p></article>
-<article class="member"><img src="assets/profiles/subaru.webp" alt="Subaru"><span class="role-label">SUPERVISOR</span><h3>Subaru</h3><p>ng.whoknowsme</p></article>
-<article class="member"><img src="assets/profiles/raygaming.webp" alt="RayGaming"><span class="role-label">HR MANAGER</span><h3>RayGaming</h3><p>raygaming0729</p></article>
-</div></section>
-<section class="section"><div class="section-heading"><span class="eyebrow">03 / <span data-i18n="exploreMcdp">EXPLORE MCDP</span></span><h2 data-i18n="discover">Discover what we <span>do.</span></h2></div>
-<div class="destination-grid">
-<a class="destination-card" href="games.html"><h3 data-i18n="games">Games</h3><p data-i18n="gamesDesc">Play browser games built into the website.</p><span class="card-link">Explore ↗</span></a>
-<a class="destination-card" href="discord.html"><h3 data-i18n="discord">Discord</h3><p data-i18n="discordDesc">Learn about our community and server roles.</p><span class="card-link">Explore ↗</span></a>
-<a class="destination-card" href="github.html"><h3 data-i18n="development">Development</h3><p data-i18n="devDesc">Discover our development divisions and projects.</p><span class="card-link">Explore ↗</span></a>
-</div></section>
-<section class="section contact-panel"><div><span class="eyebrow">04 / CONTACT</span><h2>Connect with <span>MCDP.</span></h2><p data-i18n="contactText">For enquiries, community updates and development information, use our official channels.</p></div>
-<div class="contact-links"><a href="https://discord.gg/a9TedASTFz" target="_blank" rel="noopener">Discord ↗</a><a href="https://github.com/Maryna-Coazt-Development-Project" target="_blank" rel="noopener">GitHub ↗</a></div></section>
-</main><footer class="site-footer"><span>⚓ MARYNA COAZT DEVELOPMENT PROJECT</span><span>© <span data-year></span> Maryna Coazt Development Project.</span></footer>
-</body></html>
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-welcome">Welcome To</span>
+    <h1><span class="main-title">Maryna Coazt</span><span class="project-title">Maryna Coazt Development Project</span></h1>
+    <p>Maryna Coazt Development Project is a digital plus Discord community project that focuses on <strong>entertainment</strong>, <strong>professionalism</strong> and <strong>moderation</strong>.</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="games.html">Experience our entertainment ↗︎</a>
+      <a class="button button-quiet" href="github.html">Have a look into our Development ↗︎</a>
+    </div>
+  </div>
+  <div class="hero-emblem"><img src="assets/mcdp.webp" alt="Maryna Coazt Development Project emblem"><small>MARYNA COAZT</small></div>
+  <div class="hero-bottom"><span>ENTERTAINMENT · PROFESSIONALISM · MODERATION</span><span>SCROLL TO EXPLORE ↓</span></div>
+</section>
+
+<section class="section">
+  <div class="section-heading"><span class="eyebrow">01 / ORGANIZATION</span><h2>Leadership <span>& authority.</span></h2></div>
+  <div class="member-grid">
+    <article class="member">
+      <img src="assets/profiles/alti.webp" alt="Alti">
+      <div class="member-badges"><span class="member-badge">FOUNDER</span><span class="member-badge">MCWD</span><span class="member-badge council">COUNCIL</span></div>
+      <h3>Alti</h3><p>1ts_alticraft</p>
+    </article>
+    <article class="member">
+      <img src="assets/profiles/unbreakilo.webp" alt="Unbreakilo">
+      <div class="member-badges"><span class="member-badge">OWNER</span><span class="member-badge">MCBD</span><span class="member-badge council">COUNCIL</span></div>
+      <h3>Unbreakilo</h3><p>unbreakilo</p>
+    </article>
+    <article class="member">
+      <img src="assets/profiles/subaru.webp" alt="Subaru">
+      <div class="member-badges"><span class="member-badge">SUPERVISOR</span><span class="member-badge council">COUNCIL</span></div>
+      <h3>Subaru</h3><p>ng.whoknowsme</p>
+    </article>
+    <article class="member">
+      <img src="assets/profiles/raygaming.webp" alt="RayGaming">
+      <div class="member-badges"><span class="member-badge">HR MANAGER</span></div>
+      <h3>RayGaming</h3><p>raygaming0729</p>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading"><span class="eyebrow">02 / GOVERNANCE</span><h2>Governance <span>& authority.</span></h2></div>
+  <div class="governance-grid">
+    <article class="governance-card">
+      <h3>Discord Server Authority</h3>
+      <p>Maryna Coazt Discord server official decision itself is authorized and discussed only by <strong>The Council</strong> from the Founder, Owner and Co-Owner.</p>
+    </article>
+    <article class="governance-card">
+      <h3>GitHub Organization Authority</h3>
+      <p>Maryna Coazt GitHub organization now is fully only under the <strong>Founder control</strong> while the rest will be decided by <strong>The Council</strong>.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading"><span class="eyebrow">03 / HISTORY</span><h2>Our <span>history.</span></h2></div>
+  <div class="history-list">
+    <article class="history-item">
+      <span class="history-stage">Previous community · 01</span>
+      <h3>ChillHub Community</h3>
+      <p>Before even Maryna Coazt was implemented there's also others that has been abandoned a while ago such as <strong>ChillHub Community</strong> where it was dissolved at around <strong>10pm UTC+8, Thursday, 1 October 2026</strong>.</p>
+    </article>
+    <article class="history-item">
+      <span class="history-stage">Temporary successor · 02</span>
+      <h3>Astryne Odyssey</h3>
+      <p>And the second it's dissolved it was replaced by <strong>Astryne Odyssey</strong> for a while till now it's officially replaced by the Maryna Coazt.</p>
+    </article>
+    <article class="history-item">
+      <span class="history-stage">Current project · 03</span>
+      <h3>Maryna Coazt</h3>
+      <p><strong>Maryna Coazt</strong> is the current project, succeeding Astryne Odyssey.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading"><span class="eyebrow">04 / EXPLORE MCDP</span><h2>Discover what we <span>do.</span></h2></div>
+  <div class="destination-grid">
+    <a class="destination-card" href="games.html"><h3>Games</h3><p>Experience our entertainment and explore the games available on our website.</p><span class="card-link">Experience our entertainment ↗︎</span></a>
+    <a class="destination-card" href="discord.html"><h3>Discord</h3><p>Explore our official Discord community, structure and moderation.</p><span class="card-link">Explore ↗</span></a>
+    <a class="destination-card" href="github.html"><h3>Development</h3><p>Have a look into our development divisions and projects.</p><span class="card-link">Have a look into our Development ↗︎</span></a>
+  </div>
+</section>
+
+<section class="section contact-panel">
+  <div><span class="eyebrow">05 / CONTACT</span><h2>Connect with <span>MCDP.</span></h2><p>Join our official platforms and stay connected with Maryna Coazt Development Project.</p></div>
+  <div class="contact-links">
+    <a href="https://discord.gg/a9TedASTFz" target="_blank" rel="noopener"><img src="assets/discord.webp" alt=""><span>Contribute in our Discord Server ↗</span></a>
+    <a href="https://github.com/Maryna-Coazt-Development-Project" target="_blank" rel="noopener"><img src="assets/github.webp" alt=""><span>Follow our GitHub Organization ↗</span></a>
+  </div>
+</section>
+</main>
+<footer class="site-footer"><span><img src="assets/mcdp.webp" alt="" style="width:20px;height:20px;object-fit:contain;vertical-align:middle;margin-right:7px">MARYNA COAZT DEVELOPMENT PROJECT</span><span>© Maryna Coazt Development Project</span></footer>
+</body>
+</html>

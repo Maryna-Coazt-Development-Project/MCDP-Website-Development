@@ -12,7 +12,7 @@ https://maryna-coazt-development-project.github.io/MCDP-Website-Development/
 - **Discord** — Community and server hierarchy.
 - **GitHub** — Development divisions and projects.
 
-## Development Divisions
+## Development
 - **MCGD** — Game Development
 - **MCWD** — Website Development
 - **MCBD** — Bot Development
@@ -23,4 +23,4 @@ https://maryna-coazt-development-project.github.io/MCDP-Website-Development/
 - JavaScript
 
 ## Credits
-© Maryna Coazt Development Project.
+© Maryna Coazt Development Project

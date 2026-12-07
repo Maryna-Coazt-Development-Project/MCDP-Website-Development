@@ -4,37 +4,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   $$('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
 
-  // Shared preferences and lightweight sound engine (audio begins only after interaction).
-  let soundEnabled = localStorage.getItem('mcdp-sound') !== 'false';
-  let audioContext;
-  function tone(frequency=520, duration=.055, type='sine', volume=.035) {
-    if (!soundEnabled) return;
-    try {
-      audioContext ||= new (window.AudioContext || window.webkitAudioContext)();
-      if (audioContext.state === 'suspended') audioContext.resume();
-      const oscillator = audioContext.createOscillator();
-      const gain = audioContext.createGain();
-      oscillator.type = type;
-      oscillator.frequency.setValueAtTime(frequency, audioContext.currentTime);
-      gain.gain.setValueAtTime(volume, audioContext.currentTime);
-      gain.gain.exponentialRampToValueAtTime(.001, audioContext.currentTime + duration);
-      oscillator.connect(gain); gain.connect(audioContext.destination);
-      oscillator.start(); oscillator.stop(audioContext.currentTime + duration);
-    } catch (_) {}
-  }
-  const soundToggle = $('#sound-toggle');
-  if (soundToggle) {
-    soundToggle.checked = soundEnabled;
-    soundToggle.addEventListener('change', () => {
-      soundEnabled = soundToggle.checked;
-      localStorage.setItem('mcdp-sound', String(soundEnabled));
-      if (soundEnabled) tone(660);
-    });
-  }
-  document.addEventListener('click', event => {
-    if (event.target.closest('button, .button, .main-nav a')) tone(420,.035,'sine',.018);
-  });
-
   // Mobile navigation and current-page state.
   const nav = $('.main-nav'), menu = $('.menu-toggle');
   if (menu && nav) menu.addEventListener('click', () => {
@@ -73,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const href = link.getAttribute('href');
     if (href && !href.startsWith('#') && !href.startsWith('http') && !link.hasAttribute('target')) {
       link.addEventListener('click', () => {
-        if (!reducedMotion) { transition.classList.add('active'); tone(520,.045); }
+        if (!reducedMotion) transition.classList.add('active');
       });
     }
   });
@@ -166,15 +135,15 @@ document.addEventListener('DOMContentLoaded', () => {
       active=false;stopAuto();
       if(winner){
         scores[winner]++;scores[winner==='X'?'O':'X']--;
-        status.textContent=`Player ${winner} wins!`;line.forEach(i=>cells[i].classList.add('winner'));tone(760,.18,'triangle');
-      }else{scores.draw++;status.textContent="It's a draw!";tone(300,.12);}
+        status.textContent=`Player ${winner} wins!`;line.forEach(i=>cells[i].classList.add('winner'));
+      }else{scores.draw++;status.textContent="It's a draw!";}
       cells.forEach(c=>c.disabled=true);renderScores();
       if(mode==='auto') autoTimer=setTimeout(startGame,1200);
     }
     function move(index){
       if(!active||board[index])return;
       board[index]=player;cells[index].textContent=player;cells[index].disabled=true;
-      cells[index].classList.add(player==='X'?'mark-x':'mark-o');tone(player==='X'?560:430,.07);
+      cells[index].classList.add(player==='X'?'mark-x':'mark-o');
       const line=wins.find(w=>w.every(i=>board[i]===player));
       if(line)finishGame(player,line);
       else if(board.every(Boolean))finishGame(null,[]);
@@ -245,11 +214,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const eating=head.x===food.x&&head.y===food.y;
       const body=eating?snake:snake.slice(0,-1);
       if(head.x<0||head.x>=grid||head.y<0||head.y>=grid||body.some(p=>p.x===head.x&&p.y===head.y)){
-        stop();statusEl.textContent='Game over';tone(150,.24,'sawtooth');draw();return;
+        stop();statusEl.textContent='Game over';draw();return;
       }
       snake.unshift(head);
       if(eating){
-        score++;scoreEl.textContent=score;food=placeFood();tone(720,.07,'triangle');
+        score++;scoreEl.textContent=score;food=placeFood();
         if(score>best){best=score;bestEl.textContent=best;localStorage.setItem('mcdp-snake-best',String(best));}
       }else snake.pop();
       draw();

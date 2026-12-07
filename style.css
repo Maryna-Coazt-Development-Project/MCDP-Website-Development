@@ -98,3 +98,13 @@ body.light #snake-canvas{border-color:rgba(50,100,130,.2)}
  .hero-emblem{animation:none}
  .member,.destination-card,.division-card,.role-card,.button{transition:none}
 }
+
+/* Development team role badges */
+.dev-name{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.dev-name b{font-size:12px}
+.dev-badge{display:inline-flex;align-items:center;padding:3px 6px;border:1px solid currentColor;border-radius:5px;font-size:8px;font-weight:800;letter-spacing:.08em;line-height:1;text-transform:uppercase;white-space:nowrap}
+.badge-leader{color:#e7bd62;background:rgba(231,189,98,.10)}
+.badge-assistant{color:#63c9d4;background:rgba(99,201,212,.10)}
+.badge-manager{color:#8caeff;background:rgba(140,174,255,.10)}
+.badge-scripter{color:#c39bff;background:rgba(195,155,255,.10)}
+.badge-builder{color:#85c99b;background:rgba(133,201,155,.10)}

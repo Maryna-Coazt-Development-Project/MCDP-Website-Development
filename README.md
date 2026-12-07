@@ -1,87 +1,60 @@
-<div align="center">
 
-# ⚓ Maryna Coazt Development Project
+# ⚓ Maryna Coazt Development Project (MCDP)
 
-### Independent Development Organization
+**An Independent Development Organization**
 
-**Building experiences through creativity, technology and development.**
+Maryna Coazt Development Project (MCDP) is an independent development organization focused on creating digital projects, interactive experiences, and useful software.
 
-[Official Website](https://maryna-coazt-development-project.github.io/MCDP-Website-Development/) • [GitHub Organization](https://github.com/Maryna-Coazt-Development-Project) • [Discord Server](https://discord.gg/a9TedASTFz)
+Our goal is to develop quality projects while encouraging creativity, teamwork, and continuous improvement.
 
 ---
 
-</div>
+## About the Website
 
-## About MCDP
+This repository contains the source code for the official MCDP website.
 
-**Maryna Coazt Development Project (MCDP)** is an Independent Development Organization focused on creating digital projects, interactive experiences and community-oriented platforms.
-
-Our organization brings together different development divisions, each responsible for its own area of development.
-
-We aim to deliver quality, functionality and enjoyable experiences through continuous improvement and collaboration.
+The website provides information about the organization, its development divisions, projects, and related resources.
 
 ## Development Divisions
 
-| Division | Full Name | Main Responsibility |
+MCDP currently has three active development divisions:
+
+| Division | Abbreviation | Main Project |
 |---|---|---|
-| MCGD | Maryna Coazt Game Development | Game development |
-| MCWD | Maryna Coazt Website Development | Website development |
-| MCBD | Maryna Coazt Bot Development | Discord bot development |
+| Maryna Coazt Game Development | MCGD | Roblox roleplay game |
+| Maryna Coazt Web Development | MCWD | Official MCDP website |
+| Maryna Coazt Bot Development | MCBD | Discord bot |
 
-## Official Website
+## Projects
 
-The MCDP official website serves as the central platform for visitors to explore our organization, projects and community.
+### Coazt Defenze
+**Status:** Available
 
-**Website:**  
-https://maryna-coazt-development-project.github.io/MCDP-Website-Development/
+An interactive game developed as part of the MCDP project collection.
 
-### Website Features
+### Maryna Snake
+**Status:** Coming Soon
 
-| Page | Description |
-|---|---|
-| Home | Introduction to MCDP and its identity |
-| Games | Access to interactive browser games |
-| Discord | Explore our Discord community and hierarchy |
-| GitHub | Discover our development presence |
-| Settings | Customize available website preferences |
+A planned snake game project.
 
-### Games
+### Maryna Chesz
+**Status:** Coming Soon
 
-The website includes two interactive games:
+A planned chess game project.
 
-**1. Tic-Tac-Toe (XO)**
-- Manual gameplay.
-- Automatic computer-versus-computer gameplay.
-- Score tracking.
-- Interactive game interface.
+---
 
-**2. Snake**
-- Virtual joystick and directional controls.
-- Keyboard controls.
-- Multiple difficulty levels.
-- Score and best-score tracking.
-- Pause, resume and restart functionality.
+## Website Features
 
-### User Experience
+The website currently includes:
 
-The website focuses on:
-- Responsive layouts for desktop and mobile.
-- Smooth animations and transitions.
-- Interactive interface elements.
-- Sound effects with user-controlled settings.
-- Dark and light themes.
-- English and Malay language options.
+- **Home** — Introduction to MCDP.
+- **Games** — Overview of MCDP game projects.
+- **Discord** — Information about the MCDP Discord community.
+- **GitHub** — Development information and team details.
+- **Settings** — Website preferences.
 
-## Technology Stack
-
-The official website is developed using:
-
-- **HTML5** — Website structure.
-- **CSS3** — Styling, layouts and animations.
-- **JavaScript** — Interactions and functionality.
-- **GitHub Pages** — Website hosting.
-
-## Project Structure
+## Repository Structure
 
 ```text
 MCDP-Website-Development/
@@ -95,13 +68,52 @@ MCDP-Website-Development/
 ├── style.css
 ├── script.js
 │
-└── assets/
-    └── profiles/
-        ├── alti.webp
-        ├── captain.webp
-        ├── dark.webp
-        ├── ray.webp
-        ├── subaru.webp
-        ├── unbreakilo.webp
-        ├── zach.webp
-        └── watermelon.webp
+├── coazt-defenze.html
+├── coazt-defenze.css
+├── coazt-defenze.js
+│
+├── assets/
+│   └── profiles/
+│       └── Profile images (.webp)
+│
+└── README.md
+```
+
+## Technologies
+
+The website uses:
+
+- HTML5
+- CSS3
+- JavaScript
+
+The project is designed as a static website and does not require a dedicated backend server for its current functionality.
+
+## Getting Started
+
+To view the website locally:
+
+1. Clone or download this repository.
+2. Open the project folder.
+3. Open `index.html` in a web browser.
+
+No build process is required for the current static website.
+
+## Development
+
+MCDP projects are developed and maintained by their respective development divisions.
+
+The website and its contents may be updated as development progresses.
+
+## Repository
+
+**GitHub:**  
+https://github.com/Maryna-Coazt-Development-Project/MCDP-Website-Development
+
+---
+
+## Credits
+
+**Maryna Coazt Development Project**
+
+© Maryna Coazt Development Project. All rights reserved.

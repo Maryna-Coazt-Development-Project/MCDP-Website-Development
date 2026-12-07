@@ -1,13 +1,83 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Discord | MCDP</title><link rel="stylesheet" href="style.css"><script src="script.js" defer></script></head>
-<body><header class="site-header"><a class="brand" href="index.html"><span class="brand-mark"><img src="assets/profiles/mcdp.webp" alt="MCDP logo" style="width:34px;height:34px;object-fit:contain;display:block" onerror="this.style.display='none';this.parentElement.textContent='⚓'"></span><span><strong>MARYNA COAZT</strong><small>DEVELOPMENT PROJECT</small></span></a><button class="menu-toggle" aria-label="Toggle menu">☰</button><nav class="main-nav"><a href="index.html" data-i18n="home">Home</a><a href="games.html" data-i18n="games">Games</a><a href="discord.html" data-i18n="discord">Discord</a><a href="github.html" data-i18n="development">Development</a><a href="settings.html" data-i18n="settings">Settings</a></nav></header>
-<main><section class="page-hero"><span class="eyebrow">MCDP / COMMUNITY</span><h1 data-i18n="discordHero">Our Discord <span>community.</span></h1><p data-i18n="discordIntro">The community space for communication, moderation, support and entertainment.</p><a class="button button-primary" href="https://discord.gg/a9TedASTFz" target="_blank" rel="noopener">Join our Discord ↗</a></section>
-<section class="section"><div class="section-heading"><span class="eyebrow">01 / SERVER STRUCTURE</span><h2 data-i18n="serverHierarchy">Server <span>hierarchy.</span></h2><p data-i18n="hierarchyNote">A brief guide to the responsibilities of each server role.</p></div>
-<div class="role-list">
-<article class="role-card"><h3>Executive Leadership</h3><dl><dt>Founder</dt><dd>Establishes the organization's vision and provides overall direction.</dd><dt>Owner</dt><dd>Holds final responsibility for server administration and organizational decisions.</dd><dt>Co-Owner</dt><dd>Assists the Owner and helps oversee day-to-day operations.</dd><dt>Supervisor</dt><dd>Monitors departments and supports consistent team performance.</dd></dl></article>
-<article class="role-card"><h3>Management Department</h3><dl><dt>Management</dt><dd>Coordinates teams, operations and internal administration.</dd><dt>HR Manager</dt><dd>Handles recruitment, staff records, onboarding and personnel matters.</dd><dt>Dev Manager</dt><dd>Coordinates development teams, tasks and project progress.</dd><dt>Web Manager</dt><dd>Oversees website operations, updates and web-related tasks.</dd></dl></article>
-<article class="role-card"><h3>Moderation Department</h3><dl><dt>Moderation</dt><dd>Helps maintain a safe, respectful and orderly community.</dd><dt>Head Mod (HMOD)</dt><dd>Leads the moderation team and handles escalated moderation matters.</dd><dt>Senior Mod (SMOD)</dt><dd>Supports the Head Mod and guides junior moderators.</dd><dt>Junior Mod (JMOD)</dt><dd>Assists with routine moderation and community rule enforcement.</dd></dl></article>
-<article class="role-card"><h3>Entertainment Department</h3><dl><dt>Entertainment</dt><dd>Supports community activities, engagement and entertainment.</dd><dt>Event Team Leader (ETL)</dt><dd>Leads event planning and coordinates the event team.</dd><dt>Event Team Manager (ETM)</dt><dd>Organizes event operations, schedules and staff assignments.</dd><dt>Event Team Staff (ETS)</dt><dd>Helps prepare, host and support community events.</dd></dl></article>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discord | MCDP</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+<style>
+.discord-departments{display:grid;gap:34px}
+.discord-department{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px)}
+.discord-department>h2{font:800 clamp(20px,3vw,27px) 'Manrope';letter-spacing:.12em;color:var(--gold-light);margin:0 0 20px}
+.discord-positions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:15px}
+.discord-position{border:1px solid var(--line);background:var(--bg2);border-radius:13px;padding:17px;min-width:0}
+.discord-position h3{font:700 17px 'Manrope';margin:0 0 8px;color:var(--gold-light)}
+.discord-position>p{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 13px}
+.discord-member{display:flex;align-items:center;gap:11px;border-top:1px solid var(--line);padding-top:12px;margin-top:12px;min-width:0}
+.discord-member img{width:48px;height:48px;flex:0 0 48px;object-fit:cover;border-radius:50%;border:2px solid var(--gold)}
+.discord-member div{min-width:0}
+.discord-member strong,.discord-member small{display:block;overflow-wrap:anywhere}
+.discord-member strong{font-size:14px}
+.discord-member small{font-size:11px;color:var(--muted)}
+.discord-vacant{color:var(--dim);font-size:12px;font-style:italic;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.discord-join{margin-top:28px}
+@media(max-width:600px){.discord-department{padding:16px}.discord-positions{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="index.html"><span class="brand-mark"><img src="assets/profiles/mcdp.webp" alt="MCDP logo" style="width:34px;height:34px;object-fit:contain;display:block" onerror="this.style.display='none';this.parentElement.textContent='⚓'"></span><span><strong>MARYNA COAZT</strong><small>DEVELOPMENT PROJECT</small></span></a>
+<button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+<nav class="main-nav">
+<a href="index.html" data-i18n="home">Home</a><a href="games.html" data-i18n="games">Games</a><a href="discord.html" data-i18n="discord">Discord</a><a href="github.html" data-i18n="github">GitHub</a><a href="settings.html" data-i18n="settings">Settings</a>
+</nav>
+</header>
+<main>
+<section class="page-hero">
+<span class="eyebrow">MCDP / COMMUNITY</span>
+<h1>Our Discord <span>community.</span></h1>
+<p>The official community structure, leadership and development staff of Maryna Coazt Development Project.</p>
+<a class="button button-primary" href="https://discord.gg/a9TedASTFz" target="_blank" rel="noopener">Join our Discord ↗</a>
+</section>
+<section class="section">
+<div class="section-heading"><span class="eyebrow">01 / SERVER STRUCTURE</span><h2>Server <span>structure.</span></h2><p>Meet the people responsible for the Discord server and its departments.</p></div>
+<div class="discord-departments">
+<section class="discord-department">
+<h2>THE COUNCIL</h2>
+<div class="discord-positions">
+<article class="discord-position"><h3>Founder</h3><p>The official founder of Maryna Coazt Development Project and all the entities established under it.</p><div class="discord-member"><img src="assets/profiles/alti.webp" alt="Alti"><div><strong>Alti</strong><small>Username: 1ts_alticraft</small></div></div></article>
+<article class="discord-position"><h3>Owner</h3><p>The owner of the Discord server, responsible for managing its operations and matters connected to Maryna Coazt.</p><div class="discord-member"><img src="assets/profiles/unbreakilo.webp" alt="Unbreakilo"><div><strong>Unbreakilo</strong><small>Username: unbreakilo</small></div></div></article>
+<article class="discord-position"><h3>Co-Owner</h3><p>Assists the Owner and helps manage the server's day-to-day operations.</p><div class="discord-vacant">None</div></article>
+<article class="discord-position"><h3>Supervisor</h3><p>Oversees server operations and reports relevant matters to the Owner or Co-Owner.</p><div class="discord-member"><img src="assets/profiles/subaru.webp" alt="Subaru"><div><strong>Subaru</strong><small>Username: ng.whoknowsme</small></div></div></article>
 </div></section>
-<section class="section contact-panel"><div><h2>Connect with <span>MCDP.</span></h2><p data-i18n="discordCallout">Visit the official MCDP Discord server for announcements, discussions and support.</p></div><a class="button button-primary" href="https://discord.gg/a9TedASTFz" target="_blank" rel="noopener">Open Discord ↗</a></section></main>
-<footer class="site-footer"><span><img src="assets/profiles/mcdp.webp" alt="" style="width:20px;height:20px;object-fit:contain;vertical-align:middle;margin-right:7px" onerror="this.style.display='none'">MARYNA COAZT DEVELOPMENT PROJECT</span><span>© Maryna Coazt Development Project</span></footer></body></html>
+<section class="discord-department">
+<h2>MANAGEMENT</h2>
+<div class="discord-positions">
+<article class="discord-position"><h3>HR Manager</h3><p>Manages staff promotions, qualifications and related personnel matters.</p><div class="discord-member"><img src="assets/profiles/raygaming.webp" alt="RayGaming"><div><strong>RayGaming</strong><small>Username: raygaming0729</small></div></div></article>
+<article class="discord-position"><h3>Game Developer</h3><p>MCGD developer team members who manage and contribute to the project as volunteers.</p>
+<div class="discord-member"><img src="assets/profiles/watermelon.webp" alt="Watermelon"><div><strong>Watermelon</strong><small>Username: watermelon19</small></div></div>
+<div class="discord-member"><img src="assets/profiles/lonewolf.webp" alt="Lonewolf"><div><strong>Lonewolf</strong><small>Username: lonewolf343y</small></div></div>
+<div class="discord-member"><img src="assets/profiles/captain.webp" alt="Captain"><div><strong>Captain</strong><small>Username: reliable_gaming_</small></div></div>
+<div class="discord-member"><img src="assets/profiles/dark.webp" alt="Dark"><div><strong>Dark</strong><small>Username: dark_gotscammed</small></div></div>
+<div class="discord-member"><img src="assets/profiles/zach.webp" alt="Zach"><div><strong>Zach</strong><small>Username: calfyboi.</small></div></div></article>
+<article class="discord-position"><h3>Website Developer</h3><p>MCWD developer team members who manage and contribute to the project as volunteers.</p><div class="discord-member"><img src="assets/profiles/alti.webp" alt="Alti"><div><strong>Alti</strong><small>Username: 1ts_alticraft</small></div></div></article>
+<article class="discord-position"><h3>Bot Developer</h3><p>MCBD developer team members who manage and contribute to the project as volunteers.</p><div class="discord-member"><img src="assets/profiles/unbreakilo.webp" alt="Unbreakilo"><div><strong>Unbreakilo</strong><small>Username: unbreakilo</small></div></div></article>
+</div></section>
+<section class="discord-department"><h2>MODERATION</h2><div class="discord-positions">
+<article class="discord-position"><h3>Head Mod</h3><div class="discord-vacant">Description: None</div></article>
+<article class="discord-position"><h3>Senior Mod</h3><div class="discord-vacant">Description: None</div></article>
+<article class="discord-position"><h3>Junior Mod</h3><div class="discord-vacant">Description: None</div></article>
+</div></section>
+<section class="discord-department"><h2>ENTERTAINMENT</h2><div class="discord-positions">
+<article class="discord-position"><h3>Event Team Leader</h3><div class="discord-vacant">Description: None</div></article>
+<article class="discord-position"><h3>Event Team Manager</h3><div class="discord-vacant">Description: None</div></article>
+<article class="discord-position"><h3>Event Team Staff</h3><div class="discord-vacant">Description: None</div></article>
+</div></section>
+</div>
+<section class="contact-panel discord-join"><div><h2>Connect with <span>MCDP.</span></h2><p>Visit the official MCDP Discord server for announcements, discussions and support.</p></div><a class="button button-primary" href="https://discord.gg/a9TedASTFz" target="_blank" rel="noopener">Open Discord ↗</a></section>
+</section>
+</main>
+<footer class="site-footer"><span><img src="assets/profiles/mcdp.webp" alt="" style="width:20px;height:20px;object-fit:contain;vertical-align:middle;margin-right:7px" onerror="this.style.display='none'">MARYNA COAZT DEVELOPMENT PROJECT</span><span>© Maryna Coazt Development Project</span></footer>
+</body>
+</html>

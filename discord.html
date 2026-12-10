@@ -40,6 +40,50 @@
 .org-caption{text-align:center;color:var(--muted);font-size:12px;line-height:1.7;margin:0}
 .discord-join{margin-top:28px}
 @media(max-width:600px){.discord-department{padding:16px}.discord-positions{grid-template-columns:1fr}}
+/* Discord page responsive refinements */
+*,*::before,*::after{box-sizing:border-box}
+main,.section,.page-hero{min-width:0}
+.discord-departments,.discord-department,.discord-position,.discord-info-block,.org-structure,.org-unit{min-width:0}
+.discord-department-intro,.discord-positions,.org-leadership,.org-units{width:100%}
+.discord-info-block,.discord-position,.org-unit{overflow-wrap:anywhere}
+.discord-info-block p,.discord-info-block li,.discord-position>p,.org-top p,.org-unit p,.org-unit small{overflow-wrap:anywhere}
+.org-structure{width:min(100%,900px);gap:clamp(12px,2vw,18px)}
+.org-top{padding:clamp(16px,2.5vw,22px)}
+.org-top strong,.org-unit strong{font-size:clamp(12px,1.4vw,15px);line-height:1.4}
+.org-top p,.org-unit p{font-size:clamp(11px,1.1vw,12px)}
+.org-leadership{grid-template-columns:repeat(3,minmax(0,1fr))}
+.org-units{grid-template-columns:repeat(3,minmax(0,1fr))}
+.discord-department>h2{line-height:1.25;overflow-wrap:anywhere}
+.discord-position h3{line-height:1.35;overflow-wrap:anywhere}
+.discord-member{align-items:center}
+.discord-member img{object-fit:cover}
+@media(max-width:900px){
+ .org-leadership{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .org-units{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .discord-department-intro{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .discord-positions{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+ .discord-departments{gap:22px}
+ .discord-department{padding:clamp(14px,4vw,18px);border-radius:15px}
+ .discord-department-intro,.discord-positions,.org-leadership,.org-units{grid-template-columns:minmax(0,1fr)}
+ .discord-info-block{padding:13px}
+ .discord-info-block p,.discord-info-block ul{font-size:12px}
+ .org-top{max-width:none}
+ .org-connector{height:16px}
+ .org-unit{padding:15px}
+ .org-caption{text-align:left}
+}
+@media(max-width:360px){
+ .discord-department{padding:12px}
+ .discord-position{padding:14px}
+ .discord-member{gap:9px}
+ .discord-member img{width:42px;height:42px;flex-basis:42px}
+ .org-unit{padding:13px}
+}
+@media(hover:none){
+ .discord-position,.discord-info-block,.org-unit{transition:none}
+}
 </style>
 </head>
 <body>

@@ -7,7 +7,19 @@
 <title>Our History | MCDP</title>
 <link rel="stylesheet" href="style.css">
 <script src="script.js" defer></script>
-<style>.timeline{display:grid;gap:16px}.timeline-item{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:22px 24px 22px 28px}.timeline-item:before{content:"";position:absolute;left:0;top:17px;bottom:17px;width:3px;border-radius:4px;background:linear-gradient(var(--gold),#75d8d3)}.timeline-item h2{font:700 19px 'Manrope';margin:0 0 8px;color:var(--gold-light)}.timeline-item p{margin:0;color:var(--muted);font-size:14px;line-height:1.8}</style>
+<style>
+.timeline{display:grid;gap:16px}
+.timeline-item{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:22px 24px 22px 28px}
+.timeline-item:before{content:"";position:absolute;left:0;top:17px;bottom:17px;width:3px;border-radius:4px;background:linear-gradient(var(--gold),#75d8d3)}
+.timeline-item h2{font:700 19px 'Manrope';margin:0 0 8px;color:var(--gold-light)}
+.timeline-item p{margin:0;color:var(--muted);font-size:14px;line-height:1.8}
+.governance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.governance-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.governance-card h3{font:700 17px 'Manrope',sans-serif;color:var(--gold-light);margin:0 0 9px}
+.governance-card p{color:var(--muted);font-size:13px;line-height:1.8;margin:0}
+.governance-card strong{color:var(--gold-light)}
+@media(max-width:700px){.governance-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -23,8 +35,13 @@
 </nav>
 </header>
 <main>
-<section class="page-hero"><span class="eyebrow">MCDP / OUR HISTORY</span><h1>Our <span>journey.</span></h1><p>The story of the communities and projects that led to Maryna Coazt Development Project.</p></section>
-<section class="section"><div class="section-heading"><span class="eyebrow">01 / OUR TIMELINE</span><h2>From earlier communities to <span>MCDP.</span></h2></div>
+<section class="page-hero"><span class="eyebrow">MCDP / OUR HISTORY</span><h1>Our <span>journey.</span></h1><p>The story of the communities, governance and projects that shaped Maryna Coazt Development Project.</p></section>
+<section class="section"><div class="section-heading"><span class="eyebrow">01 / GOVERNANCE</span><h2>Governance <span>& authority.</span></h2></div>
+<div class="governance-grid">
+<article class="governance-card"><h3>Discord Server</h3><p>Maryna Coazt discord server official decision itself is authorized and discussed only by <strong>The Council</strong> from the Founder, Owner and Co-Owner.</p></article>
+<article class="governance-card"><h3>GitHub Organization</h3><p>Maryna Coazt github organization now is fully only under the <strong>Founder control</strong> while the rest will be decided by <strong>The Council</strong>.</p></article>
+</div></section>
+<section class="section"><div class="section-heading"><span class="eyebrow">02 / OUR TIMELINE</span><h2>From earlier communities to <span>MCDP.</span></h2></div>
 <div class="timeline">
 <article class="timeline-item"><h2>ChillHub Community</h2><p>Before Maryna Coazt was established, ChillHub Community was one of the earlier community projects. It was dissolved at around 10pm UTC+8 on Thursday, 1 October 2026.</p></article>
 <article class="timeline-item"><h2>Astryne Odyssey</h2><p>Following the dissolution of ChillHub Community, Astryne Odyssey took its place for a period as the next iteration of the community project.</p></article>

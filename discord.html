@@ -27,6 +27,17 @@
 .discord-member strong{font-size:14px}
 .discord-member small{font-size:11px;color:var(--muted)}
 .discord-vacant{color:var(--dim);font-size:12px;font-style:italic;border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.org-structure{display:grid;gap:18px;max-width:900px;margin:0 auto}
+.org-top{max-width:460px;width:100%;margin:0 auto;text-align:center;background:var(--panel);border:1px solid var(--gold);border-radius:16px;padding:20px}
+.org-top strong,.org-unit strong{display:block;font:800 15px 'Manrope';letter-spacing:.08em;color:var(--gold-light)}
+.org-top p,.org-unit p{font-size:12px;line-height:1.65;color:var(--muted);margin:7px 0 0}
+.org-connector{width:1px;height:22px;background:var(--gold);margin:0 auto}
+.org-leadership{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.org-unit{background:var(--bg2);border:1px solid var(--line);border-radius:13px;padding:16px;text-align:center}
+.org-unit small{display:block;color:var(--muted);font-size:11px;line-height:1.55;margin-top:6px}
+.org-units{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.org-units .org-unit{background:var(--panel)}
+.org-caption{text-align:center;color:var(--muted);font-size:12px;line-height:1.7;margin:0}
 .discord-join{margin-top:28px}
 @media(max-width:600px){.discord-department{padding:16px}.discord-positions{grid-template-columns:1fr}}
 </style>
@@ -52,7 +63,27 @@
 <a class="button button-primary" href="https://discord.gg/a9TedASTFz" target="_blank" rel="noopener">Join our Discord ↗</a>
 </section>
 <section class="section">
-<div class="section-heading"><span class="eyebrow">01 / SERVER STRUCTURE</span><h2>Department <span>overview.</span></h2><p>Explore each department, its purpose, responsibilities and the people serving within it.</p></div>
+<div class="section-heading"><span class="eyebrow">01 / ORGANIZATION</span><h2>Organizational <span>structure.</span></h2><p>An overview of MCIP leadership and the departments carrying out its operations.</p></div>
+<div class="org-structure">
+<div class="org-top"><strong>MANAGEMENT</strong><p>Provides organizational leadership, direction and oversight.</p></div>
+<div class="org-connector"></div>
+<div class="org-leadership">
+<div class="org-unit"><strong>Founder</strong><small>Establishes the organization and its entities.</small></div>
+<div class="org-unit"><strong>Owner</strong><small>Oversees the Discord server and its operations.</small></div>
+<div class="org-unit"><strong>Co-Owner</strong><small>Supports ownership and day-to-day server operations.</small></div>
+<div class="org-unit"><strong>Supervisor</strong><small>Oversees server operations and escalates relevant matters.</small></div>
+<div class="org-unit"><strong>HR Manager</strong><small>Coordinates staff promotions, qualifications and personnel matters.</small></div>
+</div>
+<div class="org-connector"></div>
+<p class="org-caption">Operational departments</p>
+<div class="org-units">
+<div class="org-unit"><strong>DEVELOPMENT</strong><p>Builds and maintains MCIP projects, digital services and technical systems.</p></div>
+<div class="org-unit"><strong>MODERATION</strong><p>Supports community safety, standards and member assistance.</p></div>
+<div class="org-unit"><strong>ENTERTAINMENT</strong><p>Plans community activities and events.</p></div>
+</div>
+</div>
+</section>
+<section class="section">\n<div class="section-heading"><span class="eyebrow">02 / SERVER STRUCTURE</span><h2>Department <span>overview.</span></h2><p>Explore each department, its purpose, responsibilities and the people serving within it.</p></div>
 <div class="discord-departments">
 <section class="discord-department">
 <h2>MANAGEMENT</h2>

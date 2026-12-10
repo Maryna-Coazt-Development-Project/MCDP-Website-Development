@@ -44,38 +44,35 @@ A planned chess game project.
 
 ---
 
-## Website Features
+## Website Pages
 
-The website currently includes:
+The website navigation is organised into six pages:
 
-- **Home** — Introduction to MCDP.
-- **Games** — Overview of MCDP game projects.
-- **Discord** — Information about the MCDP Discord community.
-- **GitHub** — Development information and team details.
-- **Settings** — Website preferences.
+1. **Home** — Introduction to MCDP.
+2. **Setting** — Website preferences.
+3. **About Us** — Organization overview, purpose and leadership.
+4. **Our History** — The background and development of MCDP.
+5. **Development** — Development divisions, teams and projects.
+6. **Discord Server** — Community structure and server information.
 
 ## Repository Structure
 
 ```text
-MCDP-Website-Development/
-│
+Maryna-Coazt-Portfolio/
 ├── index.html
-├── games.html
-├── discord.html
-├── github.html
 ├── settings.html
-│
+├── about.html
+├── history.html
+├── github.html
+├── discord.html
 ├── style.css
 ├── script.js
-│
 ├── coazt-defenze.html
 ├── coazt-defenze.css
 ├── coazt-defenze.js
-│
 ├── assets/
 │   └── profiles/
 │       └── Profile images (.webp)
-│
 └── README.md
 ```
 
@@ -108,7 +105,7 @@ The website and its contents may be updated as development progresses.
 ## Repository
 
 **GitHub:**  
-https://github.com/Maryna-Coazt-Development-Project/MCDP-Website-Development
+https://github.com/Maryna-Coazt-Development-Project/Maryna-Coazt-Portfolio
 
 ---
 

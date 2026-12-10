@@ -8,6 +8,12 @@
 <script src="script.js" defer></script>
 <style>
 .discord-departments{display:grid;gap:34px}
+.discord-department-intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:0 0 20px}
+.discord-info-block{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:15px}
+.discord-info-block h3{font:700 12px 'Manrope';letter-spacing:.12em;color:var(--gold-light);margin:0 0 7px;text-transform:uppercase}
+.discord-info-block p,.discord-info-block ul{color:var(--muted);font-size:12px;line-height:1.75;margin:0}
+.discord-info-block ul{padding-left:17px}
+.discord-section-label{font-size:11px;letter-spacing:.16em;color:var(--muted);margin:0 0 13px;text-transform:uppercase}
 .discord-department{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px)}
 .discord-department>h2{font:800 clamp(20px,3vw,27px) 'Manrope';letter-spacing:.12em;color:var(--gold-light);margin:0 0 20px}
 .discord-positions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:15px}
@@ -40,13 +46,13 @@
 </header>
 <main>
 <section class="page-hero">
-<span class="eyebrow">MCDP / COMMUNITY</span>
+<span class="eyebrow">MCIP / COMMUNITY</span>
 <h1>Our Discord <span>community.</span></h1>
-<p>The official community structure, leadership and development staff of Maryna Coazt Development Project.</p>
+<p>Explore the departments, leadership and teams supporting Maryna Coazt Interaction Production.</p>
 <a class="button button-primary" href="https://discord.gg/a9TedASTFz" target="_blank" rel="noopener">Join our Discord ↗</a>
 </section>
 <section class="section">
-<div class="section-heading"><span class="eyebrow">01 / SERVER STRUCTURE</span><h2>Server <span>structure.</span></h2><p>Meet the people responsible for the Discord server and its departments.</p></div>
+<div class="section-heading"><span class="eyebrow">01 / SERVER STRUCTURE</span><h2>Department <span>overview.</span></h2><p>Explore each department, its purpose, responsibilities and the people serving within it.</p></div>
 <div class="discord-departments">
 <section class="discord-department">
 <h2>MANAGEMENT</h2>
@@ -67,20 +73,20 @@
 <article class="discord-position"><h3>MCWO — Website Operation</h3><p>Maryna Coazt Website Operation team members who operate, maintain and improve the official website.</p><div class="discord-member"><img src="assets/profiles/alti.webp" alt="Alti"><div><strong>Alti</strong><small>1ts_alticraft</small></div></div></article>
 <article class="discord-position"><h3>MCDA — Discord Automation</h3><p>Maryna Coazt Discord Automation team members who build and maintain Discord automation.</p><div class="discord-member"><img src="assets/profiles/unbreakilo.webp" alt="Unbreakilo"><div><strong>Unbreakilo</strong><small>unbreakilo</small></div></div></article>
 </div></section>
-<section class="discord-department"><h2>MODERATION</h2><div class="discord-positions">
-<article class="discord-position"><h3>Head Mod</h3><div class="discord-vacant">Description: None</div></article>
+<section class="discord-department"><h2>MODERATION</h2><div class="discord-department-intro"><article class="discord-info-block"><h3>Overview</h3><p>The Moderation Department helps maintain a safe, respectful and organized Discord community.</p></article><article class="discord-info-block"><h3>Purpose</h3><p>Support community standards and ensure members can participate constructively.</p></article><article class="discord-info-block"><h3>Responsibilities</h3><ul><li>Monitor community activity</li><li>Respond to rule violations</li><li>Assist members with server concerns</li><li>Escalate serious issues to Management</li></ul></article></div><p class="discord-section-label">Moderation roles</p><div class="discord-positions">
+<article class="discord-position"><h3>Head Mod</h3><div class="discord-vacant">Position currently unassigned.</div></article>
 <article class="discord-position"><h3>Senior Mod</h3><div class="discord-vacant">Description: None</div></article>
 <article class="discord-position"><h3>Junior Mod</h3><div class="discord-vacant">Description: None</div></article>
 </div></section>
-<section class="discord-department"><h2>ENTERTAINMENT</h2><div class="discord-positions">
+<section class="discord-department"><h2>ENTERTAINMENT</h2><div class="discord-department-intro"><article class="discord-info-block"><h3>Overview</h3><p>The Entertainment Department plans and supports activities that bring the Discord community together.</p></article><article class="discord-info-block"><h3>Purpose</h3><p>Create engaging community experiences and encourage member participation.</p></article><article class="discord-info-block"><h3>Responsibilities</h3><ul><li>Plan and coordinate community events</li><li>Organize event staff and schedules</li><li>Support event activities</li><li>Gather feedback to improve future events</li></ul></article></div><p class="discord-section-label">Entertainment roles</p><div class="discord-positions">
 <article class="discord-position"><h3>Event Team Leader</h3><div class="discord-vacant">Description: None</div></article>
 <article class="discord-position"><h3>Event Team Manager</h3><div class="discord-vacant">Description: None</div></article>
 <article class="discord-position"><h3>Event Team Staff</h3><div class="discord-vacant">Description: None</div></article>
 </div></section>
 </div>
-<section class="contact-panel discord-join"><div><h2>Connect with <span>MCDP.</span></h2><p>Visit the official MCDP Discord server for announcements, discussions and support.</p></div><a class="button button-primary" href="https://discord.gg/a9TedASTFz" target="_blank" rel="noopener">Open Discord ↗</a></section>
+<section class="contact-panel discord-join"><div><h2>Connect with <span>MCIP.</span></h2><p>Visit the official MCIP Discord server for announcements, discussions and support.</p></div><a class="button button-primary" href="https://discord.gg/a9TedASTFz" target="_blank" rel="noopener">Open Discord ↗</a></section>
 </section>
 </main>
-<footer class="site-footer"><span><img src="assets/profiles/mcdp.webp" alt="" style="width:20px;height:20px;object-fit:contain;vertical-align:middle;margin-right:7px" onerror="this.style.display='none'">MARYNA COAZT DEVELOPMENT PROJECT</span><span>© Maryna Coazt Development Project</span></footer>
+<footer class="site-footer"><span><img src="assets/profiles/mcdp.webp" alt="" style="width:20px;height:20px;object-fit:contain;vertical-align:middle;margin-right:7px" onerror="this.style.display='none'">MARYNA COAZT INTERACTION PRODUCTION</span><span>© Maryna Coazt Interaction Production</span></footer>
 </body>
 </html>

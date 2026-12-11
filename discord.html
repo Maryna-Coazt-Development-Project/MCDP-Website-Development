@@ -84,6 +84,45 @@ main,.section,.page-hero{min-width:0}
 @media(hover:none){
  .discord-position,.discord-info-block,.org-unit{transition:none}
 }
+
+/* Interactive expandable organization chart */
+.org-tree-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.org-tree-search{display:block;flex:1 1 260px;min-width:0}
+.org-tree-search input{width:100%;min-height:44px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);color:var(--text);font:inherit;font-size:13px}
+.org-tree-search input::placeholder{color:var(--dim)}
+.org-tree-actions{display:flex;gap:8px;flex-wrap:wrap}
+.org-tree-action{min-height:42px;padding:9px 13px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);font:600 12px 'DM Sans',sans-serif;cursor:pointer}
+.org-tree-action:hover{border-color:var(--gold);color:var(--gold-light)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.org-tree-canvas{max-width:960px;margin:20px auto 0}
+.org-node{min-width:0}
+.org-node summary{list-style:none;cursor:pointer}
+.org-node summary::-webkit-details-marker{display:none}
+.org-node-summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;border:1px solid var(--line);border-radius:13px;background:var(--bg2);transition:border-color .18s,background .18s}
+.org-node-summary:hover,.org-node[open]>.org-node-summary{border-color:color-mix(in srgb,var(--gold) 65%,var(--line));background:var(--panel)}
+.org-node-root>.org-node-summary{border-color:var(--gold);background:var(--panel);padding:19px 21px}
+.org-node-copy{display:block;min-width:0}
+.org-node-copy strong{display:block;color:var(--gold-light);font:800 14px/1.4 'Manrope';letter-spacing:.055em;overflow-wrap:anywhere}
+.org-node-copy small{display:block;color:var(--muted);font-size:12px;line-height:1.55;margin-top:4px;overflow-wrap:anywhere}
+.org-node-indicator{display:flex;align-items:center;gap:10px;flex:0 0 auto;color:var(--dim);font-size:10px}
+.org-node-indicator b{display:grid;place-items:center;width:26px;height:26px;border:1px solid var(--line);border-radius:50%;color:var(--gold-light);font-size:15px;transition:transform .18s}
+.org-node[open]>.org-node-summary .org-node-indicator b{transform:rotate(180deg)}
+.org-node-children{margin:15px 0 0 22px;padding:0 0 2px 20px;border-left:1px solid color-mix(in srgb,var(--gold) 55%,var(--line));display:grid;gap:22px}
+.org-tree-group{display:grid;gap:11px;min-width:0}
+.org-tree-group-label{color:var(--dim);font-size:10px;font-weight:700;letter-spacing:.16em}
+.org-tree-branch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;min-width:0}
+.org-tree-branch .org-node{align-self:start}
+.org-node-panel{padding:13px 16px 15px;margin:0 0 0 14px;border-left:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.7}
+.org-node-panel>p{margin:0 0 10px}
+.org-node-panel .discord-member{max-width:300px;margin-top:8px}
+.org-node-panel .discord-member strong{color:var(--text)}
+.org-subnodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:9px;margin-top:10px}
+.org-subnode{min-width:0;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.org-subnode strong{display:block;color:var(--text);font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+.org-subnode p,.org-subnode small{display:block;color:var(--muted);font-size:11px;line-height:1.55;margin:5px 0 0;overflow-wrap:anywhere}
+.org-node[hidden]{display:none!important}
+@media(max-width:620px){.org-tree-toolbar{align-items:stretch}.org-tree-actions{display:grid;grid-template-columns:1fr 1fr}.org-tree-action{width:100%}.org-node-summary{padding:14px}.org-node-root>.org-node-summary{padding:16px}.org-node-children{margin-left:10px;padding-left:12px}.org-tree-branch{grid-template-columns:minmax(0,1fr)}.org-node-indicator{gap:5px}.org-node-indicator>span{display:none}.org-node-panel{margin-left:8px;padding:11px 12px}}
+@media(prefers-reduced-motion:reduce){.org-node-summary,.org-node-indicator b{transition:none}}
 </style>
 </head>
 <body>
@@ -108,25 +147,77 @@ main,.section,.page-hero{min-width:0}
 </section>
 <section class="section">
 <div class="section-heading"><span class="eyebrow">01 / ORGANIZATION</span><h2>Organizational <span>structure.</span></h2><p>An overview of MCIP leadership and the departments carrying out its operations.</p></div>
-<div class="org-structure">
-<div class="org-top"><strong>MANAGEMENT</strong><p>Provides organizational leadership, direction and oversight.</p></div>
-<div class="org-connector"></div>
-<div class="org-leadership">
-<div class="org-unit"><strong>Founder</strong><small>Establishes the organization and its entities.</small></div>
-<div class="org-unit"><strong>Owner</strong><small>Oversees the Discord server and its operations.</small></div>
-<div class="org-unit"><strong>Co-Owner</strong><small>Supports ownership and day-to-day server operations.</small></div>
-<div class="org-unit"><strong>Supervisor</strong><small>Oversees server operations and escalates relevant matters.</small></div>
-<div class="org-unit"><strong>HR Manager</strong><small>Coordinates staff promotions, qualifications and personnel matters.</small></div>
+<div class="org-structure" id="org-tree">
+<div class="org-tree-toolbar">
+<label class="org-tree-search"><span class="sr-only">Search the organizational chart</span><input id="org-tree-search" type="search" placeholder="Search positions, departments or people..." autocomplete="off"></label>
+<div class="org-tree-actions"><button type="button" class="org-tree-action" data-org-expand>Expand all</button><button type="button" class="org-tree-action" data-org-collapse>Collapse all</button></div>
 </div>
-<div class="org-connector"></div>
-<p class="org-caption">Operational departments</p>
-<div class="org-units">
-<div class="org-unit"><strong>DEVELOPMENT</strong><p>Builds and maintains MCIP projects, digital services and technical systems.</p></div>
-<div class="org-unit"><strong>MODERATION</strong><p>Supports community safety, standards and member assistance.</p></div>
-<div class="org-unit"><strong>ENTERTAINMENT</strong><p>Plans community activities and events.</p></div>
+<p class="org-caption">Select any branch to explore its positions, teams and assigned personnel. Use the search field to find a role or department.</p>
+<div class="org-tree-canvas">
+<details class="org-node org-node-root" data-org-node data-search="management leadership founder owner co-owner supervisor human resources hr development moderation entertainment">
+<summary class="org-node-summary">
+<span class="org-node-copy"><strong>MANAGEMENT</strong><small>Provides organizational leadership, direction and oversight.</small></span>
+<span class="org-node-indicator"><span>Organization</span><b aria-hidden="true">⌄</b></span>
+</summary>
+<div class="org-node-children">
+<div class="org-tree-group">
+<div class="org-tree-group-label">LEADERSHIP &amp; MANAGEMENT</div>
+<div class="org-tree-branch org-leadership">
+<details class="org-node" data-org-node data-search="founder alti 1ts alticraft">
+<summary class="org-node-summary"><span class="org-node-copy"><strong>Founder</strong><small>Establishes the organization and its entities.</small></span><span class="org-node-indicator"><b aria-hidden="true">⌄</b></span></summary>
+<div class="org-node-panel"><p>The official founder of Maryna Coazt Development Project and the entities established under it.</p><div class="discord-member"><img src="assets/profiles/alti.webp" alt="Alti"><div><strong>Alti</strong><small>1ts_alticraft</small></div></div></div>
+</details>
+<details class="org-node" data-org-node data-search="owner unbreakilo">
+<summary class="org-node-summary"><span class="org-node-copy"><strong>Owner</strong><small>Oversees the Discord server and its operations.</small></span><span class="org-node-indicator"><b aria-hidden="true">⌄</b></span></summary>
+<div class="org-node-panel"><p>The owner of the Discord server, responsible for managing its operations and matters connected to Maryna Coazt.</p><div class="discord-member"><img src="assets/profiles/unbreakilo.webp" alt="Unbreakilo"><div><strong>Unbreakilo</strong><small>unbreakilo</small></div></div></div>
+</details>
+<details class="org-node" data-org-node data-search="co-owner heaven heavenlyguy1">
+<summary class="org-node-summary"><span class="org-node-copy"><strong>Co-Owner</strong><small>Supports ownership and day-to-day server operations.</small></span><span class="org-node-indicator"><b aria-hidden="true">⌄</b></span></summary>
+<div class="org-node-panel"><p>Assists the Owner and helps manage the server's day-to-day operations.</p><div class="discord-member"><img src="assets/profiles/heaven.webp" alt="Heaven"><div><strong>Heaven</strong><small>heavenlyguy1</small></div></div></div>
+</details>
+<details class="org-node" data-org-node data-search="supervisor subaru ng.whoknowsme">
+<summary class="org-node-summary"><span class="org-node-copy"><strong>Supervisor</strong><small>Oversees server operations and escalates relevant matters.</small></span><span class="org-node-indicator"><b aria-hidden="true">⌄</b></span></summary>
+<div class="org-node-panel"><p>Oversees server operations and reports relevant matters to the Owner or Co-Owner.</p><div class="discord-member"><img src="assets/profiles/subaru.webp" alt="Subaru"><div><strong>Subaru</strong><small>ng.whoknowsme</small></div></div></div>
+</details>
+<details class="org-node" data-org-node data-search="hr manager human resources raygaming raygaming0729">
+<summary class="org-node-summary"><span class="org-node-copy"><strong>HR Manager</strong><small>Coordinates staff promotions and personnel matters.</small></span><span class="org-node-indicator"><b aria-hidden="true">⌄</b></span></summary>
+<div class="org-node-panel"><p>Manages staff promotions, qualifications and related personnel matters.</p><div class="discord-member"><img src="assets/profiles/raygaming.webp" alt="RayGaming"><div><strong>RayGaming</strong><small>raygaming0729</small></div></div></div>
+</details>
 </div>
 </div>
-</section>
+<div class="org-tree-group">
+<div class="org-tree-group-label">OPERATIONAL DEPARTMENTS</div>
+<div class="org-tree-branch org-units">
+<details class="org-node org-node-department" data-org-node data-search="development mcip interaction production mcwo website operation mcda discord automation captain dark zach alti unbreakilo">
+<summary class="org-node-summary"><span class="org-node-copy"><strong>DEVELOPMENT</strong><small>Builds and maintains MCIP projects, digital services and technical systems.</small></span><span class="org-node-indicator"><span>3 teams</span><b aria-hidden="true">⌄</b></span></summary>
+<div class="org-node-panel"><p>Development teams create, operate and improve MCIP projects, digital services and technical systems.</p>
+<div class="org-subnodes">
+<div class="org-subnode"><strong>MCIP — Interaction Production</strong><p>Interactive experiences and production projects.</p><small>Captain · Dark · Zach</small></div>
+<div class="org-subnode"><strong>MCWO — Website Operation</strong><p>Operates, maintains and improves the official website.</p><small>Alti</small></div>
+<div class="org-subnode"><strong>MCDA — Discord Automation</strong><p>Builds and maintains Discord automation.</p><small>Unbreakilo</small></div>
+</div></div>
+</details>
+<details class="org-node org-node-department" data-org-node data-search="moderation head mod senior mod junior mod vacant">
+<summary class="org-node-summary"><span class="org-node-copy"><strong>MODERATION</strong><small>Supports community safety, standards and member assistance.</small></span><span class="org-node-indicator"><span>3 roles</span><b aria-hidden="true">⌄</b></span></summary>
+<div class="org-node-panel"><p>Helps maintain a safe, respectful and organized Discord community.</p><div class="org-subnodes">
+<div class="org-subnode"><strong>Head Mod</strong><small>Position currently unassigned.</small></div>
+<div class="org-subnode"><strong>Senior Mod</strong><small>Position currently unassigned.</small></div>
+<div class="org-subnode"><strong>Junior Mod</strong><small>Position currently unassigned.</small></div>
+</div></div>
+</details>
+<details class="org-node org-node-department" data-org-node data-search="entertainment event team leader manager staff vacant">
+<summary class="org-node-summary"><span class="org-node-copy"><strong>ENTERTAINMENT</strong><small>Plans community activities and events.</small></span><span class="org-node-indicator"><span>3 roles</span><b aria-hidden="true">⌄</b></span></summary>
+<div class="org-node-panel"><p>Plans and supports activities that bring the Discord community together.</p><div class="org-subnodes">
+<div class="org-subnode"><strong>Event Team Leader</strong><small>Position currently unassigned.</small></div>
+<div class="org-subnode"><strong>Event Team Manager</strong><small>Position currently unassigned.</small></div>
+<div class="org-subnode"><strong>Event Team Staff</strong><small>Position currently unassigned.</small></div>
+</div></div>
+</details>
+</div>
+</div>
+</div>
+</details>
+</div></section>
 <section class="section">
 <div class="section-heading"><span class="eyebrow">02 / SERVER STRUCTURE</span><h2>Department <span>overview.</span></h2><p>Explore each department, its purpose, responsibilities and the people serving within it.</p></div>
 <div class="discord-departments">

@@ -266,4 +266,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     snake=[{x:7,y:8},{x:6,y:8},{x:5,y:8}];food={x:11,y:8};draw();
   }
+
+  // Discord page: accessible expandable organizational chart.
+  const orgTree=$('#org-tree');
+  if(orgTree){
+    const searchInput=$('#org-tree-search');
+    const nodes=$$('#org-tree [data-org-node]');
+    const root=orgTree.querySelector('.org-node-root');
+    const applySearch=()=>{
+      const term=(searchInput?.value||'').trim().toLocaleLowerCase();
+      nodes.forEach(node=>{node.hidden=Boolean(term)&&!node.textContent.toLocaleLowerCase().includes(term)&&!(node.dataset.search||'').toLocaleLowerCase().includes(term);});
+      if(term) nodes.filter(node=>!node.hidden).forEach(node=>{let parent=node.parentElement?.closest('details[data-org-node]');while(parent){parent.hidden=false;parent.open=true;parent=parent.parentElement?.closest('details[data-org-node]');}});
+      if(root&&!term)root.open=true;
+    };
+    searchInput?.addEventListener('input',applySearch);
+    orgTree.querySelector('[data-org-expand]')?.addEventListener('click',()=>nodes.forEach(node=>{if(!node.hidden)node.open=true;}));
+    orgTree.querySelector('[data-org-collapse]')?.addEventListener('click',()=>nodes.forEach(node=>{node.open=false;}));
+    applySearch();
+  }
 });

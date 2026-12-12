@@ -14,12 +14,12 @@ const {
   footerCopyright = '© Maryna Coazt Development Project',
 } = Astro.props;
 const navItems = [
-  { href: '/', key: 'home', label: 'Home' },
-  { href: '/settings.html', key: 'settings', label: 'Setting' },
-  { href: '/about.html', key: 'about', label: 'About Us' },
-  { href: '/history.html', key: 'history', label: 'Our History' },
-  { href: '/github.html', key: 'development', label: 'Development' },
-  { href: '/discord.html', key: 'discord', label: 'Discord Server' },
+  { href: `${import.meta.env.BASE_URL}`, key: 'home', label: 'Home' },
+  { href: `${import.meta.env.BASE_URL}settings.html`, key: 'settings', label: 'Setting' },
+  { href: `${import.meta.env.BASE_URL}about.html`, key: 'about', label: 'About Us' },
+  { href: `${import.meta.env.BASE_URL}history.html`, key: 'history', label: 'Our History' },
+  { href: `${import.meta.env.BASE_URL}github.html`, key: 'development', label: 'Development' },
+  { href: `${import.meta.env.BASE_URL}discord.html`, key: 'discord', label: 'Discord Server' },
 ];
 ---
 <!doctype html>

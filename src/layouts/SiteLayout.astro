@@ -13,13 +13,14 @@ const {
   footerLabel = 'MARYNA COAZT DEVELOPMENT PROJECT',
   footerCopyright = '© Maryna Coazt Development Project',
 } = Astro.props;
+const basePath = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${basePath}/`;
 const navItems = [
-  { href: `${import.meta.env.BASE_URL}`, key: 'home', label: 'Home' },
-  { href: `${import.meta.env.BASE_URL}settings.html`, key: 'settings', label: 'Setting' },
-  { href: `${import.meta.env.BASE_URL}about.html`, key: 'about', label: 'About Us' },
-  { href: `${import.meta.env.BASE_URL}history.html`, key: 'history', label: 'Our History' },
-  { href: `${import.meta.env.BASE_URL}github.html`, key: 'development', label: 'Development' },
-  { href: `${import.meta.env.BASE_URL}discord.html`, key: 'discord', label: 'Discord Server' },
+  { href: `${basePath}`, key: 'home', label: 'Home' },
+  { href: `${basePath}settings.html`, key: 'settings', label: 'Setting' },
+  { href: `${basePath}about.html`, key: 'about', label: 'About Us' },
+  { href: `${basePath}history.html`, key: 'history', label: 'Our History' },
+  { href: `${basePath}github.html`, key: 'development', label: 'Development' },
+  { href: `${basePath}discord.html`, key: 'discord', label: 'Discord Server' },
 ];
 ---
 <!doctype html>
@@ -29,15 +30,15 @@ const navItems = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title}</title>
-    <link rel="stylesheet" href={`${import.meta.env.BASE_URL}style.css`} />
-    <link rel="stylesheet" href={`${import.meta.env.BASE_URL}responsive.css`} />
+    <link rel="stylesheet" href={`${basePath}style.css`} />
+    <link rel="stylesheet" href={`${basePath}responsive.css`} />
     <script>import '../scripts/navigation.ts';</script>
-    <script src={`${import.meta.env.BASE_URL}script.js`} defer></script>
+    <script src={`${basePath}script.js`} defer></script>
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href={`${import.meta.env.BASE_URL}`}>
-        <span class="brand-mark"><img src={`${import.meta.env.BASE_URL}assets/profiles/mcdp.webp`} alt="MCDP logo" width="34" height="34" /></span>
+      <a class="brand" href={`${basePath}`}>
+        <span class="brand-mark"><img src={`${basePath}assets/profiles/mcdp.webp`} alt="MCDP logo" width="34" height="34" /></span>
         <span><strong>MARYNA COAZT</strong><small>DEVELOPMENT PROJECT</small></span>
       </a>
       <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
@@ -49,7 +50,7 @@ const navItems = [
     </header>
     <slot />
     <footer class="site-footer">
-      <span><img class="footer-logo" src={`${import.meta.env.BASE_URL}assets/profiles/mcdp.webp`} alt="" />{footerLabel}</span>
+      <span><img class="footer-logo" src={`${basePath}assets/profiles/mcdp.webp`} alt="" />{footerLabel}</span>
       <span>{footerCopyright}</span>
     </footer>
   </body>

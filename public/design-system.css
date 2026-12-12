@@ -150,3 +150,83 @@ a, button, input, select { -webkit-tap-highlight-color: transparent; }
   html { scroll-behavior: auto; }
   *, *:before, *:after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* Page-specific presentation: About, History, Development, Discord and Settings. */
+.history-intro { max-width: 850px; font-size: 15px; line-height: 1.95; }
+.history-section { scroll-margin-top: 104px; }
+.timeline { position: relative; gap: 18px; padding-left: 28px; }
+.timeline:before {
+  content: ""; position: absolute; left: 8px; top: 12px; bottom: 12px;
+  width: 2px; border-radius: 2px;
+  background: linear-gradient(var(--mcdp-teal), rgba(138,174,255,.55), var(--mcdp-gold));
+}
+.timeline-item {
+  background: linear-gradient(145deg,rgba(27,43,64,.94),rgba(16,28,44,.94));
+  border-color: var(--mcdp-border); box-shadow: 0 12px 32px rgba(0,0,0,.12);
+  padding: 24px 26px; border-radius: 15px;
+}
+.timeline-item:before {
+  left: -26px; top: 29px; bottom: auto; width: 10px; height: 10px;
+  border: 2px solid #101b2b; border-radius: 50%; background: var(--mcdp-teal);
+  box-shadow: 0 0 0 4px rgba(99,214,207,.13);
+}
+.timeline-kicker { color: var(--mcdp-teal); }
+.timeline-item h3,.governance-card h3,.archive-card h3 { color: var(--mcdp-gold); }
+.governance-grid,.archive-grid { gap: 15px; }
+.governance-card,.archive-card,.future-panel {
+  background: linear-gradient(145deg,rgba(27,43,64,.90),rgba(16,28,44,.90));
+  border-color: var(--mcdp-border); border-radius: 15px;
+}
+.archive-status { padding: 6px 9px; border: 1px solid var(--mcdp-border); border-radius: 999px; }
+.division-grid { gap: 18px; }
+.division-card { padding: clamp(20px,2.5vw,28px); }
+.division-code { color: var(--mcdp-teal); letter-spacing: -.04em; }
+.team-list { border-color: var(--mcdp-border); }
+.dev-member { padding: 5px 0; }
+.dev-member img { border: 1px solid var(--mcdp-border); }
+.discord-departments { gap: 24px; }
+.discord-department {
+  background: linear-gradient(145deg,rgba(23,37,57,.94),rgba(14,25,40,.94));
+  border-color: var(--mcdp-border); box-shadow: 0 16px 42px rgba(0,0,0,.13);
+}
+.discord-department>h2 { color: var(--mcdp-teal); letter-spacing: .09em; }
+.discord-info-block,.discord-position {
+  background: rgba(7,15,27,.25); border-color: var(--mcdp-border);
+}
+.discord-info-block h3,.discord-position h3 { color: var(--mcdp-gold); }
+.discord-member img { border-color: rgba(99,214,207,.55); }
+.org-tree-canvas { padding: 4px; }
+.org-node-root>.org-node-summary { background: linear-gradient(110deg,rgba(48,72,96,.9),rgba(25,44,62,.95)); }
+.org-node-summary { box-shadow: 0 7px 22px rgba(0,0,0,.08); }
+.org-node[open]>.org-node-summary { border-color: rgba(99,214,207,.48); }
+.org-node-copy strong { color: var(--mcdp-gold); }
+.org-tree-action { transition: background .18s,border-color .18s,color .18s; }
+.org-tree-action:hover { background: rgba(99,214,207,.08); border-color: var(--mcdp-teal); color: var(--mcdp-teal); }
+.settings-list { max-width: 920px; }
+.setting-card {
+  padding: 24px 26px; border-radius: 15px;
+  background: linear-gradient(110deg,rgba(27,43,64,.94),rgba(17,29,45,.94));
+}
+.setting-card h2 { color: var(--text); }
+.setting-card .segmented { border: 1px solid var(--mcdp-border); background: rgba(5,13,24,.32); }
+.setting-card .segmented button { min-width: 84px; border-radius: 7px; }
+.setting-card .segmented button.selected,
+.setting-card .segmented button[aria-pressed="true"] {
+  background: linear-gradient(110deg,var(--mcdp-teal),#9ce4d9); color: #10212a;
+}
+.switch span { border: 1px solid var(--mcdp-border); }
+body.light .timeline-item,body.light .governance-card,body.light .archive-card,
+body.light .future-panel,body.light .discord-department,body.light .setting-card {
+  background: linear-gradient(145deg,rgba(255,255,255,.98),rgba(239,245,250,.98));
+}
+body.light .discord-info-block,body.light .discord-position { background: rgba(236,243,249,.8); }
+body.light .org-node-root>.org-node-summary { background: linear-gradient(110deg,#f7fbff,#eaf3f8); }
+@media(max-width:700px) {
+  .timeline { padding-left: 24px; }
+  .timeline-item { padding: 19px 18px; }
+  .timeline-item:before { left: -22px; }
+  .setting-card { padding: 20px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .member,.destination-card,.division-card,.role-card,.governance-card,.milestone-preview,.org-tree-action { transition: none; }
+}

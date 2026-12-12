@@ -82,3 +82,6 @@
 @media(prefers-reduced-motion:reduce){
  .home-quicklinks>a{transition:none}
 }
+.home-reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease;transition-delay:var(--home-reveal-delay,0ms)}
+.home-reveal.is-visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.home-reveal{opacity:1;transform:none;transition:none}}

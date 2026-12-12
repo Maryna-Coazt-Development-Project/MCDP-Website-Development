@@ -26,6 +26,9 @@ jobs:
       - name: Build the deployed website
         run: npm run build
 
+      - name: Prepare GitHub Pages base path for local checks
+        run: ln -s . dist/Maryna-Coazt-Portfolio
+
       - name: Check generated website links
         uses: lycheeverse/lychee-action@v2
         with:

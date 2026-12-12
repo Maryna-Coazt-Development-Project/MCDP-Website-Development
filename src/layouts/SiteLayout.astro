@@ -2,8 +2,25 @@
 interface Props {
   title: string;
   description?: string;
+  activePage?: string;
+  footerLabel?: string;
+  footerCopyright?: string;
 }
-const { title, description = 'The official Maryna Coazt Development Project website.' } = Astro.props;
+const {
+  title,
+  description = 'The official Maryna Coazt Development Project website.',
+  activePage = '',
+  footerLabel = 'MARYNA COAZT DEVELOPMENT PROJECT',
+  footerCopyright = '© Maryna Coazt Development Project',
+} = Astro.props;
+const navItems = [
+  { href: '/', key: 'home', label: 'Home' },
+  { href: '/settings.html', key: 'settings', label: 'Setting' },
+  { href: '/about.html', key: 'about', label: 'About Us' },
+  { href: '/history.html', key: 'history', label: 'Our History' },
+  { href: '/github.html', key: 'development', label: 'Development' },
+  { href: '/discord.html', key: 'discord', label: 'Discord Server' },
+];
 ---
 <!doctype html>
 <html lang="en">
@@ -15,7 +32,7 @@ const { title, description = 'The official Maryna Coazt Development Project webs
     <link rel="stylesheet" href="/style.css" />
     <script src="/script.js" defer></script>
   </head>
-  <body class="home-page">
+  <body>
     <header class="site-header">
       <a class="brand" href="/">
         <span class="brand-mark"><img src="/assets/profiles/mcdp.webp" alt="MCDP logo" width="34" height="34" /></span>
@@ -23,18 +40,15 @@ const { title, description = 'The official Maryna Coazt Development Project webs
       </a>
       <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="/" data-i18n="home" aria-current="page">Home</a>
-        <a href="/settings.html" data-i18n="settings">Setting</a>
-        <a href="/about.html" data-i18n="about">About Us</a>
-        <a href="/history.html" data-i18n="history">Our History</a>
-        <a href="/github.html" data-i18n="development">Development</a>
-        <a href="/discord.html" data-i18n="discord">Discord Server</a>
+        {navItems.map((item) => (
+          <a href={item.href} data-i18n={item.key} aria-current={activePage === item.key ? 'page' : undefined}>{item.label}</a>
+        ))}
       </nav>
     </header>
     <slot />
     <footer class="site-footer">
-      <span><img class="footer-logo" src="/assets/profiles/mcdp.webp" alt="" />MARYNA COAZT DEVELOPMENT PROJECT</span>
-      <span>© Maryna Coazt Development Project</span>
+      <span><img class="footer-logo" src="/assets/profiles/mcdp.webp" alt="" />{footerLabel}</span>
+      <span>{footerCopyright}</span>
     </footer>
   </body>
 </html>

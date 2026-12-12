@@ -1,0 +1,40 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'The official Maryna Coazt Development Project website.' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/script.js" defer></script>
+  </head>
+  <body class="home-page">
+    <header class="site-header">
+      <a class="brand" href="/">
+        <span class="brand-mark"><img src="/assets/profiles/mcdp.webp" alt="MCDP logo" width="34" height="34" /></span>
+        <span><strong>MARYNA COAZT</strong><small>DEVELOPMENT PROJECT</small></span>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/" data-i18n="home" aria-current="page">Home</a>
+        <a href="/settings.html" data-i18n="settings">Setting</a>
+        <a href="/about.html" data-i18n="about">About Us</a>
+        <a href="/history.html" data-i18n="history">Our History</a>
+        <a href="/github.html" data-i18n="development">Development</a>
+        <a href="/discord.html" data-i18n="discord">Discord Server</a>
+      </nav>
+    </header>
+    <slot />
+    <footer class="site-footer">
+      <span><img class="footer-logo" src="/assets/profiles/mcdp.webp" alt="" />MARYNA COAZT DEVELOPMENT PROJECT</span>
+      <span>© Maryna Coazt Development Project</span>
+    </footer>
+  </body>
+</html>

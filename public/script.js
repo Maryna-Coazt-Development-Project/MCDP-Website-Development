@@ -4,13 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   $$('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
 
-  // Mobile navigation and current-page state.
-  const nav = $('.main-nav'), menu = $('.menu-toggle');
-  if (menu && nav) menu.addEventListener('click', () => {
-    nav.classList.toggle('open');
-    menu.textContent = nav.classList.contains('open') ? '×' : '☰';
-    menu.setAttribute('aria-expanded', String(nav.classList.contains('open')));
-  });
+  // Mobile navigation is managed by the typed navigation module.
   const currentPage = location.pathname.split('/').pop() || 'index.html';
   $$('.main-nav a').forEach(link => {
     if (link.getAttribute('href') === currentPage) {
